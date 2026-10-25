@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+# Secrets are NOT set here; export them instead:
+#   export TF_VAR_google_client_secret=...
+#   export CLOUDFLARE_API_TOKEN=...
+
+cloudflare_zone_id = "0123456789abcdef0123456789abcdef"
+allowed_emails     = ["you@example.com", "partner@example.com"]
+google_client_id   = "1234567890-abc.apps.googleusercontent.com"
+budget_alert_email = "you@example.com"
