@@ -1,7 +1,7 @@
 # Shared helpers for the deploy scripts. Source, don't run.
 set -euo pipefail
 
-INFRA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+INFRA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && (pwd -W 2>/dev/null || pwd))"
 PROD_DIR="$INFRA_DIR/envs/prod"
 API_DIR="$INFRA_DIR/../receiptvault-api"
 WEB_DIR="$INFRA_DIR/../receiptvault-web"
