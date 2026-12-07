@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read-only: this workflow never writes to the repo.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.16.6"
+
+      - name: Format check
+        run: terraform fmt -check -recursive
+
+      # -backend=false: validate only. No AWS credentials and no access to the
+      # state bucket are needed, so this is safe to run on pull requests.
+      - name: Validate bootstrap
+        run: |
+          terraform -chdir=bootstrap init -backend=false -input=false -no-color
+          terraform -chdir=bootstrap validate -no-color
+
+      - name: Validate envs/prod
+        run: |
+          terraform -chdir=envs/prod init -backend=false -input=false -no-color
+          terraform -chdir=envs/prod validate -no-color
